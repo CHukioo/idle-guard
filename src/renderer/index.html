@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'" />
+  <title>IdleGuard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6"
+                stroke-linecap="round" stroke-dasharray="40 11" transform="rotate(-58 12 12)" />
+        <circle cx="12" cy="12" r="3" fill="currentColor" />
+      </svg>
+      <h1>IdleGuard</h1>
+    </div>
+    <span id="status-pill" class="pill">Active</span>
+  </header>
+
+  <main>
+    <section class="card row">
+      <div class="labels">
+        <span class="label">Protection</span>
+        <span class="hint" id="protection-hint">Mouse moves in a circle when you are idle</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled-toggle" />
+        <span class="track"></span>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="labels">
+        <span class="label">Idle time before moving</span>
+        <span class="hint">How long with no activity before the cursor moves</span>
+      </div>
+      <div class="idle-controls">
+        <input type="number" id="idle-value" min="1" max="3600" step="1" />
+        <div class="segmented" id="unit-seg">
+          <button type="button" data-unit="seconds">Seconds</button>
+          <button type="button" data-unit="minutes">Minutes</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="labels">
+        <span class="label">Toggle hotkey</span>
+        <span class="hint">Works anywhere, even when this window is closed</span>
+      </div>
+      <select id="hotkey-select"></select>
+    </section>
+
+    <section class="card row">
+      <div class="labels">
+        <span class="label">Launch at startup</span>
+        <span class="hint">Start IdleGuard automatically when you sign in</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="startup-toggle" />
+        <span class="track"></span>
+      </label>
+    </section>
+  </main>
+
+  <footer>
+    <span id="save-indicator" class="save-indicator">Settings saved</span>
+    <p>Closing this window keeps IdleGuard running in the tray.</p>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

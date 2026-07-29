@@ -1,0 +1,47 @@
+{
+  "name": "idleguard",
+  "productName": "IdleGuard",
+  "version": "1.0.0",
+  "description": "Keeps your PC awake by moving the mouse in a circle when you are idle.",
+  "main": "src/main.js",
+  "author": "IdleGuard",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/gen-icons.js",
+    "dist": "node scripts/gen-icons.js && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.idleguard.app",
+    "productName": "IdleGuard",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "IdleGuard-Setup-${version}.${ext}",
+      "shortcutName": "IdleGuard"
+    }
+  }
+}
