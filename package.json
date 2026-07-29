@@ -9,7 +9,7 @@
   "scripts": {
     "start": "electron .",
     "icons": "node scripts/gen-icons.js",
-    "dist": "node scripts/gen-icons.js && electron-builder --win"
+    "dist": "node scripts/gen-icons.js && electron-builder --win --publish never"
   },
   "devDependencies": {
     "electron": "^37.2.0",
